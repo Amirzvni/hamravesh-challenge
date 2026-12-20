@@ -1,0 +1,171 @@
+name: k8s-access-monitor
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      ELASTIC_PASSWORD_FILE: /run/secrets/elastic_password
+      ES_JAVA_OPTS: "-Xms1g -Xmx1g"
+    secrets: [elastic_password]
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "127.0.0.1:${ES_PORT:-9200}:9200"
+    networks: [backend, published]
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      nofile: {soft: 65536, hard: 65536}
+    mem_limit: 2g
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:9200 | grep -q 401"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  es-setup:
+    build: ./shipper
+    image: k8s-access-monitor/shipper:local
+    command: ["setup"]
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    environment:
+      ES_URL: http://elasticsearch:9200
+      ELASTIC_PASSWORD_FILE: /run/secrets/elastic_password
+      SHIPPER_ES_PASSWORD_FILE: /run/secrets/shipper_es_password
+      GRAFANA_ES_PASSWORD_FILE: /run/secrets/grafana_es_password
+      ES_RETENTION_DAYS: ${ES_RETENTION_DAYS:-90}
+    secrets: [elastic_password, shipper_es_password, grafana_es_password]
+    networks: [backend]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+    <<: *hardening
+    restart: "no"
+
+  collector:
+    build: ./collector
+    image: k8s-access-monitor/collector:local
+    command: ["run"]
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    environment:
+      KUBECONFIG: /run/secrets/kubeconfig
+      INPUT_PATH: /config/input.json
+      POLICY_PATH: /config/sensitivity.yaml
+      OUTPUT_DIR: /data/output
+      COLLECT_INTERVAL_SECONDS: ${COLLECT_INTERVAL_SECONDS:-300}
+      CLUSTER_NAME: ${CLUSTER_NAME:-amirhossein-rezvani}
+      STRICT_INPUT: ${STRICT_INPUT:-false}
+      RETENTION_DAYS: ${RETENTION_DAYS:-7}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    secrets: [kubeconfig]
+    volumes:
+      - ./config/input.json:/config/input.json:ro
+      - ./config/sensitivity.yaml:/config/sensitivity.yaml:ro
+      - ./data/output:/data/output
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    networks: [backend, egress]
+    <<: *hardening
+
+  shipper:
+    image: k8s-access-monitor/shipper:local
+    command: ["run"]
+    user: "${APP_UID:-10001}:${APP_GID:-10001}"
+    environment:
+      ES_URL: http://elasticsearch:9200
+      SHIPPER_ES_PASSWORD_FILE: /run/secrets/shipper_es_password
+      OUTPUT_DIR: /data/output
+      STATE_DIR: /data/state
+      POLL_SECONDS: "15"
+    secrets: [shipper_es_password]
+    volumes:
+      - ./data/output:/data/output:ro
+      - ./data/state:/data/state
+    networks: [backend]
+    depends_on:
+      es-setup: {condition: service_completed_successfully}
+      collector: {condition: service_started}
+    <<: *hardening
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.listen-address=:9090
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - prom-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    networks: [backend, published]
+    <<: *hardening
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_SECURITY_CONTENT_SECURITY_POLICY: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/k8s-access-risk.json
+    secrets: [grafana_admin_password, grafana_es_password]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    tmpfs: ["/tmp:size=64m"]
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    networks: [backend, published]
+    depends_on:
+      es-setup: {condition: service_completed_successfully}
+      prometheus: {condition: service_started}
+    <<: *hardening
+
+secrets:
+  kubeconfig:
+    file: ./secrets/kubeconfig
+  elastic_password:
+    file: ./secrets/elastic_password
+  shipper_es_password:
+    file: ./secrets/shipper_es_password
+  grafana_es_password:
+    file: ./secrets/grafana_es_password
+  grafana_admin_password:
+    file: ./secrets/grafana_admin_password
+
+networks:
+  backend:
+    internal: true
+  egress: {}
+  published: {}
+
+volumes:
+  es-data:
+  prom-data:
+  grafana-data:

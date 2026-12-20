@@ -1,0 +1,2474 @@
+{
+  "run": {
+    "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+    "timestamp": "2026-12-20T09:50:51Z",
+    "cluster": "amirhossein-rezvani",
+    "monitored_users": 8,
+    "users_without_access": 0,
+    "input_issues": [
+      {
+        "code": "source_rows_type",
+        "message": "rows_affected is a string, expected an integer",
+        "ref": "36c0e6b3-ce48-4491-a591-47aebeb3d24f"
+      },
+      {
+        "code": "source_rows_type",
+        "message": "rows_affected is a string, expected an integer",
+        "ref": "16f99437-abb8-4827-9322-d04b6dbab7df"
+      },
+      {
+        "code": "user_invalid_uuid",
+        "message": "user record id is not a valid UUID",
+        "ref": "d5e6f7g8-4567-8910-1121-314151617181"
+      },
+      {
+        "code": "user_invalid_uuid",
+        "message": "user record id is not a valid UUID",
+        "ref": "e6f7g8h9-5678-9101-2131-415161718192"
+      },
+      {
+        "code": "user_invalid_uuid",
+        "message": "user record id is not a valid UUID",
+        "ref": "f7g8h9i0-6789-1012-3141-516171819203"
+      },
+      {
+        "code": "source_row_count_mismatch",
+        "message": "source AD declares rows_affected=8 but 5 users reference it",
+        "ref": "36c0e6b3-ce48-4491-a591-47aebeb3d24f"
+      },
+      {
+        "code": "source_row_count_mismatch",
+        "message": "source LDAP declares rows_affected=8 but 3 users reference it",
+        "ref": "16f99437-abb8-4827-9322-d04b6dbab7df"
+      }
+    ],
+    "dangling_bindings": [],
+    "unresolved_rules": [],
+    "orphaned_subjects": [
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "access-collector-binding",
+        "role_kind": "ClusterRole",
+        "role_name": "access-collector-role",
+        "origin": "custom",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "access-collector-sa",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "system:controller:route-controller",
+        "role_kind": "ClusterRole",
+        "role_name": "system:controller:route-controller",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "route-controller",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "system:controller:selinux-warning-controller",
+        "role_kind": "ClusterRole",
+        "role_name": "system:controller:selinux-warning-controller",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "selinux-warning-controller",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "system:controller:service-controller",
+        "role_kind": "ClusterRole",
+        "role_name": "system:controller:service-controller",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "service-controller",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "system:kube-dns",
+        "role_kind": "ClusterRole",
+        "role_name": "system:kube-dns",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "kube-dns",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "RoleBinding",
+        "binding_namespace": "kube-system",
+        "binding_name": "system::leader-locking-kube-controller-manager",
+        "role_kind": "Role",
+        "role_name": "system::leader-locking-kube-controller-manager",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "kube-controller-manager",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "RoleBinding",
+        "binding_namespace": "kube-system",
+        "binding_name": "system::leader-locking-kube-controller-manager",
+        "role_kind": "Role",
+        "role_name": "system::leader-locking-kube-controller-manager",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "leader-election-controller",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "RoleBinding",
+        "binding_namespace": "kube-system",
+        "binding_name": "system::leader-locking-kube-scheduler",
+        "role_kind": "Role",
+        "role_name": "system::leader-locking-kube-scheduler",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "kube-scheduler",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      },
+      {
+        "binding_kind": "RoleBinding",
+        "binding_namespace": "kube-system",
+        "binding_name": "system:controller:cloud-provider",
+        "role_kind": "Role",
+        "role_name": "system:controller:cloud-provider",
+        "origin": "bootstrap",
+        "subject_kind": "ServiceAccount",
+        "subject_name": "cloud-provider",
+        "subject_namespace": "kube-system",
+        "reason": "service_account_missing"
+      }
+    ],
+    "unmonitored_subjects": [
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "kubeadm:cluster-admins",
+        "role_kind": "ClusterRole",
+        "role_name": "cluster-admin",
+        "origin": "custom",
+        "subject_kind": "Group",
+        "subject_name": "kubeadm:cluster-admins"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "node-manager-binding",
+        "role_kind": "ClusterRole",
+        "role_name": "node-manager-role",
+        "origin": "custom",
+        "subject_kind": "User",
+        "subject_name": "node-admin-user"
+      },
+      {
+        "binding_kind": "ClusterRoleBinding",
+        "binding_namespace": "",
+        "binding_name": "security-auditor-binding",
+        "role_kind": "ClusterRole",
+        "role_name": "security-auditor-role",
+        "origin": "custom",
+        "subject_kind": "User",
+        "subject_name": "security-auditor"
+      },
+      {
+        "binding_kind": "RoleBinding",
+        "binding_namespace": "kube-system",
+        "binding_name": "sensitive-admin-binding",
+        "role_kind": "Role",
+        "role_name": "sensitive-ns-admin",
+        "origin": "custom",
+        "subject_kind": "User",
+        "subject_name": "sys-admin-user"
+      }
+    ],
+    "discovery_failures": [],
+    "resource_versions": {
+      "namespaces": "521116",
+      "roles": "521116",
+      "rolebindings": "521116",
+      "clusterroles": "521116",
+      "clusterrolebindings": "521116",
+      "serviceaccounts": "521116"
+    }
+  },
+  "users": [
+    {
+      "username": "ali.ahmadi",
+      "groups": [
+        "devops",
+        "sre-production"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "nodes": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "secrets": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": true
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Ali",
+      "last_name": "Ahmadi",
+      "record_id": "a2b3c4d5-1234-5678-9101-112131415161",
+      "record_id_valid": true,
+      "source": {
+        "id": "36c0e6b3-ce48-4491-a591-47aebeb3d24f",
+        "name": "AD"
+      },
+      "effective_groups": [
+        "devops",
+        "sre-production",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "devops-group-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "devops-patch-role",
+          "subject": "Group:devops"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "sre-production-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "sre-production-role",
+          "subject": "Group:sre-production"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 95,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "cluster_secrets_write",
+            "description": "Create or modify any Secret in the cluster",
+            "evidence": [
+              "ClusterRoleBinding/devops-group-binding -> ClusterRole/devops-patch-role via Group:devops @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "node_modify",
+            "description": "Patch or update nodes, which allows tampering with scheduling, taints and labels",
+            "evidence": [
+              "ClusterRoleBinding/devops-group-binding -> ClusterRole/devops-patch-role via Group:devops @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "amir.karimi",
+      "groups": [
+        "devops",
+        "sre-production"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "nodes": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "secrets": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": true
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Amir",
+      "last_name": "Karimi",
+      "record_id": "e6f7g8h9-5678-9101-2131-415161718192",
+      "record_id_valid": false,
+      "source": {
+        "id": "16f99437-abb8-4827-9322-d04b6dbab7df",
+        "name": "LDAP"
+      },
+      "effective_groups": [
+        "devops",
+        "sre-production",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "devops-group-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "devops-patch-role",
+          "subject": "Group:devops"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "sre-production-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "sre-production-role",
+          "subject": "Group:sre-production"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 95,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "cluster_secrets_write",
+            "description": "Create or modify any Secret in the cluster",
+            "evidence": [
+              "ClusterRoleBinding/devops-group-binding -> ClusterRole/devops-patch-role via Group:devops @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "node_modify",
+            "description": "Patch or update nodes, which allows tampering with scheduling, taints and labels",
+            "evidence": [
+              "ClusterRoleBinding/devops-group-binding -> ClusterRole/devops-patch-role via Group:devops @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "jafar.mohammadi",
+      "groups": [
+        "dev",
+        "qa"
+      ],
+      "accesses": [
+        {
+          "namespace": "default",
+          "resources": {
+            "configmaps": [
+              "read"
+            ],
+            "services": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        },
+        {
+          "namespace": "dev-ns",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "services": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": false
+        },
+        {
+          "namespace": "qa-ns",
+          "resources": {
+            "pods": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Jafar",
+      "last_name": "Mohammadi",
+      "record_id": "f1c7a2d4-89b0-4c1f-a8f2-9876abcd1234",
+      "record_id_valid": true,
+      "source": {
+        "id": "16f99437-abb8-4827-9322-d04b6dbab7df",
+        "name": "LDAP"
+      },
+      "effective_groups": [
+        "dev",
+        "qa",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "default",
+          "binding_name": "app-viewer-binding",
+          "role_kind": "Role",
+          "role_name": "app-viewer-role",
+          "subject": "Group:dev"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "dev-ns",
+          "binding_name": "dev-group-binding",
+          "role_kind": "Role",
+          "role_name": "dev-manager-role",
+          "subject": "Group:dev"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "qa-ns",
+          "binding_name": "qa-group-binding",
+          "role_kind": "Role",
+          "role_name": "qa-tester-role",
+          "subject": "Group:qa"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 1,
+        "escalation_paths": [
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "RoleBinding/dev-ns/dev-group-binding -> Role/dev-manager-role via Group:dev @ dev-ns"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "leila.mohammadi",
+      "groups": [
+        "qa",
+        "cluster-readonly"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "apiservices.apiregistration.k8s.io": [
+              "read"
+            ],
+            "apiservices.apiregistration.k8s.io/status": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/approval": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/status": [
+              "read"
+            ],
+            "clusterrolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "clusterroles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "componentstatuses": [
+              "read"
+            ],
+            "configmaps": [
+              "read"
+            ],
+            "controllerrevisions.apps": [
+              "read"
+            ],
+            "cronjobs.batch": [
+              "read"
+            ],
+            "cronjobs.batch/status": [
+              "read"
+            ],
+            "csidrivers.storage.k8s.io": [
+              "read"
+            ],
+            "csinodes.storage.k8s.io": [
+              "read"
+            ],
+            "csistoragecapacities.storage.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io/status": [
+              "read"
+            ],
+            "daemonsets.apps": [
+              "read"
+            ],
+            "daemonsets.apps/status": [
+              "read"
+            ],
+            "deployments.apps": [
+              "read"
+            ],
+            "deployments.apps/scale": [
+              "read"
+            ],
+            "deployments.apps/status": [
+              "read"
+            ],
+            "deviceclasses.resource.k8s.io": [
+              "read"
+            ],
+            "endpoints": [
+              "read"
+            ],
+            "endpointslices.discovery.k8s.io": [
+              "read"
+            ],
+            "events": [
+              "read"
+            ],
+            "events.events.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling/status": [
+              "read"
+            ],
+            "ingressclasses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io/status": [
+              "read"
+            ],
+            "ipaddresses.networking.k8s.io": [
+              "read"
+            ],
+            "jobs.batch": [
+              "read"
+            ],
+            "jobs.batch/status": [
+              "read"
+            ],
+            "leases.coordination.k8s.io": [
+              "read"
+            ],
+            "limitranges": [
+              "read"
+            ],
+            "mutatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "namespaces": [
+              "read"
+            ],
+            "namespaces/status": [
+              "read"
+            ],
+            "networkpolicies.networking.k8s.io": [
+              "read"
+            ],
+            "nodes": [
+              "proxy",
+              "read"
+            ],
+            "nodes/status": [
+              "read"
+            ],
+            "persistentvolumeclaims": [
+              "read"
+            ],
+            "persistentvolumeclaims/status": [
+              "read"
+            ],
+            "persistentvolumes": [
+              "read"
+            ],
+            "persistentvolumes/status": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy/status": [
+              "read"
+            ],
+            "pods": [
+              "proxy",
+              "read"
+            ],
+            "pods/attach": [
+              "read"
+            ],
+            "pods/ephemeralcontainers": [
+              "read"
+            ],
+            "pods/exec": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ],
+            "pods/portforward": [
+              "read"
+            ],
+            "pods/resize": [
+              "read"
+            ],
+            "pods/status": [
+              "read"
+            ],
+            "podtemplates": [
+              "read"
+            ],
+            "priorityclasses.scheduling.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "replicasets.apps": [
+              "read"
+            ],
+            "replicasets.apps/scale": [
+              "read"
+            ],
+            "replicasets.apps/status": [
+              "read"
+            ],
+            "replicationcontrollers": [
+              "read"
+            ],
+            "replicationcontrollers/scale": [
+              "read"
+            ],
+            "replicationcontrollers/status": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io/status": [
+              "read"
+            ],
+            "resourceclaimtemplates.resource.k8s.io": [
+              "read"
+            ],
+            "resourcequotas": [
+              "read"
+            ],
+            "resourcequotas/status": [
+              "read"
+            ],
+            "resourceslices.resource.k8s.io": [
+              "read"
+            ],
+            "rolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "roles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "runtimeclasses.node.k8s.io": [
+              "read"
+            ],
+            "secrets": [
+              "read"
+            ],
+            "serviceaccounts": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io/status": [
+              "read"
+            ],
+            "services": [
+              "proxy",
+              "read"
+            ],
+            "services/status": [
+              "read"
+            ],
+            "statefulsets.apps": [
+              "read"
+            ],
+            "statefulsets.apps/scale": [
+              "read"
+            ],
+            "statefulsets.apps/status": [
+              "read"
+            ],
+            "storageclasses.storage.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io/status": [
+              "read"
+            ],
+            "validatingadmissionpolicybindings.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io/status": [
+              "read"
+            ],
+            "volumeattributesclasses.storage.k8s.io": [
+              "read"
+            ]
+          },
+          "is_cluster": true
+        },
+        {
+          "namespace": "qa-ns",
+          "resources": {
+            "pods": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Leila",
+      "last_name": "Mohammadi",
+      "record_id": "f7g8h9i0-6789-1012-3141-516171819203",
+      "record_id_valid": false,
+      "source": {
+        "id": "36c0e6b3-ce48-4491-a591-47aebeb3d24f",
+        "name": "AD"
+      },
+      "effective_groups": [
+        "qa",
+        "cluster-readonly",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "cluster-readonly-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "cluster-readonly-role",
+          "subject": "Group:cluster-readonly"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "qa-ns",
+          "binding_name": "qa-group-binding",
+          "role_kind": "Role",
+          "role_name": "qa-tester-role",
+          "subject": "Group:qa"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 81,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          },
+          {
+            "path": "node_proxy",
+            "description": "Proxy to the kubelet API, which allows bypassing audit and executing in pods",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "mohammad.jafari",
+      "groups": [
+        "sre-production",
+        "cluster-readonly"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "apiservices.apiregistration.k8s.io": [
+              "read"
+            ],
+            "apiservices.apiregistration.k8s.io/status": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/approval": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/status": [
+              "read"
+            ],
+            "clusterrolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "clusterroles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "componentstatuses": [
+              "read"
+            ],
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "controllerrevisions.apps": [
+              "read"
+            ],
+            "cronjobs.batch": [
+              "read"
+            ],
+            "cronjobs.batch/status": [
+              "read"
+            ],
+            "csidrivers.storage.k8s.io": [
+              "read"
+            ],
+            "csinodes.storage.k8s.io": [
+              "read"
+            ],
+            "csistoragecapacities.storage.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io/status": [
+              "read"
+            ],
+            "daemonsets.apps": [
+              "read"
+            ],
+            "daemonsets.apps/status": [
+              "read"
+            ],
+            "deployments.apps": [
+              "read"
+            ],
+            "deployments.apps/scale": [
+              "read"
+            ],
+            "deployments.apps/status": [
+              "read"
+            ],
+            "deviceclasses.resource.k8s.io": [
+              "read"
+            ],
+            "endpoints": [
+              "read"
+            ],
+            "endpointslices.discovery.k8s.io": [
+              "read"
+            ],
+            "events": [
+              "read"
+            ],
+            "events.events.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling/status": [
+              "read"
+            ],
+            "ingressclasses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io/status": [
+              "read"
+            ],
+            "ipaddresses.networking.k8s.io": [
+              "read"
+            ],
+            "jobs.batch": [
+              "read"
+            ],
+            "jobs.batch/status": [
+              "read"
+            ],
+            "leases.coordination.k8s.io": [
+              "read"
+            ],
+            "limitranges": [
+              "read"
+            ],
+            "mutatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "namespaces": [
+              "read"
+            ],
+            "namespaces/status": [
+              "read"
+            ],
+            "networkpolicies.networking.k8s.io": [
+              "read"
+            ],
+            "nodes": [
+              "create",
+              "delete",
+              "patch",
+              "proxy",
+              "read",
+              "update"
+            ],
+            "nodes/status": [
+              "read"
+            ],
+            "persistentvolumeclaims": [
+              "read"
+            ],
+            "persistentvolumeclaims/status": [
+              "read"
+            ],
+            "persistentvolumes": [
+              "read"
+            ],
+            "persistentvolumes/status": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy/status": [
+              "read"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "proxy",
+              "read",
+              "update"
+            ],
+            "pods/attach": [
+              "read"
+            ],
+            "pods/ephemeralcontainers": [
+              "read"
+            ],
+            "pods/exec": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ],
+            "pods/portforward": [
+              "read"
+            ],
+            "pods/resize": [
+              "read"
+            ],
+            "pods/status": [
+              "read"
+            ],
+            "podtemplates": [
+              "read"
+            ],
+            "priorityclasses.scheduling.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "replicasets.apps": [
+              "read"
+            ],
+            "replicasets.apps/scale": [
+              "read"
+            ],
+            "replicasets.apps/status": [
+              "read"
+            ],
+            "replicationcontrollers": [
+              "read"
+            ],
+            "replicationcontrollers/scale": [
+              "read"
+            ],
+            "replicationcontrollers/status": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io/status": [
+              "read"
+            ],
+            "resourceclaimtemplates.resource.k8s.io": [
+              "read"
+            ],
+            "resourcequotas": [
+              "read"
+            ],
+            "resourcequotas/status": [
+              "read"
+            ],
+            "resourceslices.resource.k8s.io": [
+              "read"
+            ],
+            "rolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "roles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "runtimeclasses.node.k8s.io": [
+              "read"
+            ],
+            "secrets": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "serviceaccounts": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io/status": [
+              "read"
+            ],
+            "services": [
+              "proxy",
+              "read"
+            ],
+            "services/status": [
+              "read"
+            ],
+            "statefulsets.apps": [
+              "read"
+            ],
+            "statefulsets.apps/scale": [
+              "read"
+            ],
+            "statefulsets.apps/status": [
+              "read"
+            ],
+            "storageclasses.storage.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io/status": [
+              "read"
+            ],
+            "validatingadmissionpolicybindings.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io/status": [
+              "read"
+            ],
+            "volumeattributesclasses.storage.k8s.io": [
+              "read"
+            ]
+          },
+          "is_cluster": true
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Mohammad",
+      "last_name": "Jafari",
+      "record_id": "03d898bf-664b-45e0-a57e-88006ab12929",
+      "record_id_valid": true,
+      "source": {
+        "id": "36c0e6b3-ce48-4491-a591-47aebeb3d24f",
+        "name": "AD"
+      },
+      "effective_groups": [
+        "sre-production",
+        "cluster-readonly",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "cluster-readonly-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "cluster-readonly-role",
+          "subject": "Group:cluster-readonly"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "sre-production-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "sre-production-role",
+          "subject": "Group:sre-production"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 157,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "cluster_secrets_write",
+            "description": "Create or modify any Secret in the cluster",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "node_modify",
+            "description": "Patch or update nodes, which allows tampering with scheduling, taints and labels",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "node_proxy",
+            "description": "Proxy to the kubelet API, which allows bypassing audit and executing in pods",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster",
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "neda.ahmadi",
+      "groups": [
+        "dev",
+        "qa"
+      ],
+      "accesses": [
+        {
+          "namespace": "default",
+          "resources": {
+            "configmaps": [
+              "read"
+            ],
+            "services": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        },
+        {
+          "namespace": "dev-ns",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "services": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": false
+        },
+        {
+          "namespace": "qa-ns",
+          "resources": {
+            "pods": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Neda",
+      "last_name": "Ahmadi",
+      "record_id": "d5e6f7g8-4567-8910-1121-314151617181",
+      "record_id_valid": false,
+      "source": {
+        "id": "36c0e6b3-ce48-4491-a591-47aebeb3d24f",
+        "name": "AD"
+      },
+      "effective_groups": [
+        "dev",
+        "qa",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "default",
+          "binding_name": "app-viewer-binding",
+          "role_kind": "Role",
+          "role_name": "app-viewer-role",
+          "subject": "Group:dev"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "dev-ns",
+          "binding_name": "dev-group-binding",
+          "role_kind": "Role",
+          "role_name": "dev-manager-role",
+          "subject": "Group:dev"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "qa-ns",
+          "binding_name": "qa-group-binding",
+          "role_kind": "Role",
+          "role_name": "qa-tester-role",
+          "subject": "Group:qa"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 1,
+        "escalation_paths": [
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "RoleBinding/dev-ns/dev-group-binding -> Role/dev-manager-role via Group:dev @ dev-ns"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "reza.karimi",
+      "groups": [
+        "dev",
+        "sre-production"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "nodes": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "secrets": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": true
+        },
+        {
+          "namespace": "default",
+          "resources": {
+            "configmaps": [
+              "read"
+            ],
+            "services": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        },
+        {
+          "namespace": "dev-ns",
+          "resources": {
+            "configmaps": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "pods": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ],
+            "services": [
+              "create",
+              "delete",
+              "patch",
+              "read",
+              "update"
+            ]
+          },
+          "is_cluster": false
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Reza",
+      "last_name": "Karimi",
+      "record_id": "c4d5e6f7-3456-7891-0112-131415161718",
+      "record_id_valid": true,
+      "source": {
+        "id": "36c0e6b3-ce48-4491-a591-47aebeb3d24f",
+        "name": "AD"
+      },
+      "effective_groups": [
+        "dev",
+        "sre-production",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "sre-production-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "sre-production-role",
+          "subject": "Group:sre-production"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "default",
+          "binding_name": "app-viewer-binding",
+          "role_kind": "Role",
+          "role_name": "app-viewer-role",
+          "subject": "Group:dev"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "dev-ns",
+          "binding_name": "dev-group-binding",
+          "role_kind": "Role",
+          "role_name": "dev-manager-role",
+          "subject": "Group:dev"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 95,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "cluster_secrets_write",
+            "description": "Create or modify any Secret in the cluster",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "node_modify",
+            "description": "Patch or update nodes, which allows tampering with scheduling, taints and labels",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster"
+            ]
+          },
+          {
+            "path": "workload_create",
+            "description": "Create pods or controllers, which allows mounting any Secret or service account of that namespace",
+            "evidence": [
+              "ClusterRoleBinding/sre-production-binding -> ClusterRole/sre-production-role via Group:sre-production @ cluster",
+              "RoleBinding/dev-ns/dev-group-binding -> Role/dev-manager-role via Group:dev @ dev-ns"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "username": "sara.mohammadi",
+      "groups": [
+        "qa",
+        "cluster-readonly"
+      ],
+      "accesses": [
+        {
+          "namespace": "*",
+          "resources": {
+            "apiservices.apiregistration.k8s.io": [
+              "read"
+            ],
+            "apiservices.apiregistration.k8s.io/status": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/approval": [
+              "read"
+            ],
+            "certificatesigningrequests.certificates.k8s.io/status": [
+              "read"
+            ],
+            "clusterrolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "clusterroles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "componentstatuses": [
+              "read"
+            ],
+            "configmaps": [
+              "read"
+            ],
+            "controllerrevisions.apps": [
+              "read"
+            ],
+            "cronjobs.batch": [
+              "read"
+            ],
+            "cronjobs.batch/status": [
+              "read"
+            ],
+            "csidrivers.storage.k8s.io": [
+              "read"
+            ],
+            "csinodes.storage.k8s.io": [
+              "read"
+            ],
+            "csistoragecapacities.storage.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io": [
+              "read"
+            ],
+            "customresourcedefinitions.apiextensions.k8s.io/status": [
+              "read"
+            ],
+            "daemonsets.apps": [
+              "read"
+            ],
+            "daemonsets.apps/status": [
+              "read"
+            ],
+            "deployments.apps": [
+              "read"
+            ],
+            "deployments.apps/scale": [
+              "read"
+            ],
+            "deployments.apps/status": [
+              "read"
+            ],
+            "deviceclasses.resource.k8s.io": [
+              "read"
+            ],
+            "endpoints": [
+              "read"
+            ],
+            "endpointslices.discovery.k8s.io": [
+              "read"
+            ],
+            "events": [
+              "read"
+            ],
+            "events.events.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "flowschemas.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling": [
+              "read"
+            ],
+            "horizontalpodautoscalers.autoscaling/status": [
+              "read"
+            ],
+            "ingressclasses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io": [
+              "read"
+            ],
+            "ingresses.networking.k8s.io/status": [
+              "read"
+            ],
+            "ipaddresses.networking.k8s.io": [
+              "read"
+            ],
+            "jobs.batch": [
+              "read"
+            ],
+            "jobs.batch/status": [
+              "read"
+            ],
+            "leases.coordination.k8s.io": [
+              "read"
+            ],
+            "limitranges": [
+              "read"
+            ],
+            "mutatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "namespaces": [
+              "read"
+            ],
+            "namespaces/status": [
+              "read"
+            ],
+            "networkpolicies.networking.k8s.io": [
+              "read"
+            ],
+            "nodes": [
+              "proxy",
+              "read"
+            ],
+            "nodes/status": [
+              "read"
+            ],
+            "persistentvolumeclaims": [
+              "read"
+            ],
+            "persistentvolumeclaims/status": [
+              "read"
+            ],
+            "persistentvolumes": [
+              "read"
+            ],
+            "persistentvolumes/status": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy": [
+              "read"
+            ],
+            "poddisruptionbudgets.policy/status": [
+              "read"
+            ],
+            "pods": [
+              "proxy",
+              "read"
+            ],
+            "pods/attach": [
+              "read"
+            ],
+            "pods/ephemeralcontainers": [
+              "read"
+            ],
+            "pods/exec": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ],
+            "pods/portforward": [
+              "read"
+            ],
+            "pods/resize": [
+              "read"
+            ],
+            "pods/status": [
+              "read"
+            ],
+            "podtemplates": [
+              "read"
+            ],
+            "priorityclasses.scheduling.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io": [
+              "read"
+            ],
+            "prioritylevelconfigurations.flowcontrol.apiserver.k8s.io/status": [
+              "read"
+            ],
+            "replicasets.apps": [
+              "read"
+            ],
+            "replicasets.apps/scale": [
+              "read"
+            ],
+            "replicasets.apps/status": [
+              "read"
+            ],
+            "replicationcontrollers": [
+              "read"
+            ],
+            "replicationcontrollers/scale": [
+              "read"
+            ],
+            "replicationcontrollers/status": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io": [
+              "read"
+            ],
+            "resourceclaims.resource.k8s.io/status": [
+              "read"
+            ],
+            "resourceclaimtemplates.resource.k8s.io": [
+              "read"
+            ],
+            "resourcequotas": [
+              "read"
+            ],
+            "resourcequotas/status": [
+              "read"
+            ],
+            "resourceslices.resource.k8s.io": [
+              "read"
+            ],
+            "rolebindings.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "roles.rbac.authorization.k8s.io": [
+              "read"
+            ],
+            "runtimeclasses.node.k8s.io": [
+              "read"
+            ],
+            "secrets": [
+              "read"
+            ],
+            "serviceaccounts": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io": [
+              "read"
+            ],
+            "servicecidrs.networking.k8s.io/status": [
+              "read"
+            ],
+            "services": [
+              "proxy",
+              "read"
+            ],
+            "services/status": [
+              "read"
+            ],
+            "statefulsets.apps": [
+              "read"
+            ],
+            "statefulsets.apps/scale": [
+              "read"
+            ],
+            "statefulsets.apps/status": [
+              "read"
+            ],
+            "storageclasses.storage.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingadmissionpolicies.admissionregistration.k8s.io/status": [
+              "read"
+            ],
+            "validatingadmissionpolicybindings.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "validatingwebhookconfigurations.admissionregistration.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io": [
+              "read"
+            ],
+            "volumeattachments.storage.k8s.io/status": [
+              "read"
+            ],
+            "volumeattributesclasses.storage.k8s.io": [
+              "read"
+            ]
+          },
+          "is_cluster": true
+        },
+        {
+          "namespace": "qa-ns",
+          "resources": {
+            "pods": [
+              "read"
+            ],
+            "pods/log": [
+              "read"
+            ]
+          },
+          "is_cluster": false
+        }
+      ],
+      "timestamp": "2026-12-20T09:50:51Z",
+      "run_id": "836e1a2d-0508-4ddf-98ed-4a1ea9726796",
+      "cluster": "amirhossein-rezvani",
+      "first_name": "Sara",
+      "last_name": "Mohammadi",
+      "record_id": "b3c4d5e6-2345-6789-1011-121314151617",
+      "record_id_valid": true,
+      "source": {
+        "id": "16f99437-abb8-4827-9322-d04b6dbab7df",
+        "name": "LDAP"
+      },
+      "effective_groups": [
+        "qa",
+        "cluster-readonly",
+        "system:authenticated"
+      ],
+      "has_access": true,
+      "non_resource_urls": {
+        "/api": [
+          "get"
+        ],
+        "/api/*": [
+          "get"
+        ],
+        "/apis": [
+          "get"
+        ],
+        "/apis/*": [
+          "get"
+        ],
+        "/healthz": [
+          "get"
+        ],
+        "/livez": [
+          "get"
+        ],
+        "/openapi": [
+          "get"
+        ],
+        "/openapi/*": [
+          "get"
+        ],
+        "/readyz": [
+          "get"
+        ],
+        "/version": [
+          "get"
+        ],
+        "/version/": [
+          "get"
+        ]
+      },
+      "bindings": [
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "cluster-readonly-binding",
+          "role_kind": "ClusterRole",
+          "role_name": "cluster-readonly-role",
+          "subject": "Group:cluster-readonly"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:basic-user",
+          "role_kind": "ClusterRole",
+          "role_name": "system:basic-user",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:discovery",
+          "role_kind": "ClusterRole",
+          "role_name": "system:discovery",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "ClusterRoleBinding",
+          "binding_namespace": "",
+          "binding_name": "system:public-info-viewer",
+          "role_kind": "ClusterRole",
+          "role_name": "system:public-info-viewer",
+          "subject": "Group:system:authenticated"
+        },
+        {
+          "binding_kind": "RoleBinding",
+          "binding_namespace": "qa-ns",
+          "binding_name": "qa-group-binding",
+          "role_kind": "Role",
+          "role_name": "qa-tester-role",
+          "subject": "Group:qa"
+        }
+      ],
+      "risk": {
+        "sensitive_permission_count": 81,
+        "escalation_paths": [
+          {
+            "path": "cluster_secrets_read",
+            "description": "Read every Secret in the cluster, including service account tokens",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          },
+          {
+            "path": "node_proxy",
+            "description": "Proxy to the kubelet API, which allows bypassing audit and executing in pods",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          },
+          {
+            "path": "sensitive_namespace_secrets_read",
+            "description": "Read Secrets inside a sensitive namespace",
+            "evidence": [
+              "ClusterRoleBinding/cluster-readonly-binding -> ClusterRole/cluster-readonly-role via Group:cluster-readonly @ cluster"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

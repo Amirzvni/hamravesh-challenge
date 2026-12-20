@@ -1,0 +1,28 @@
+{
+  "probes": 5972,
+  "allowed_by_apiserver": 1827,
+  "allowed_by_engine": 1657,
+  "agreements": 5802,
+  "engine_over_reports": 0,
+  "engine_under_reports": 0,
+  "unsupported_verb_differences": 170,
+  "unsupported_verb_breakdown": {
+    "configmaps:bind": 3,
+    "configmaps:escalate": 3,
+    "configmaps:impersonate": 3,
+    "pods/exec:list": 21,
+    "pods/exec:watch": 21,
+    "pods/log:list": 19,
+    "pods/log:watch": 19,
+    "pods:bind": 3,
+    "pods:escalate": 3,
+    "pods:impersonate": 3,
+    "serviceaccounts/token:get": 21,
+    "serviceaccounts/token:list": 21,
+    "serviceaccounts/token:watch": 21,
+    "users:get": 3,
+    "users:list": 3,
+    "users:watch": 3
+  },
+  "real_mismatches": []
+}

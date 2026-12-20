@@ -1,0 +1,1093 @@
+{
+  "uid": "k8s-access-explorer",
+  "title": "Kubernetes Access Explorer (Elasticsearch)",
+  "description": "Who can do what in the cluster, from the access collector snapshots stored in Elasticsearch.",
+  "tags": [
+    "kubernetes",
+    "rbac",
+    "elasticsearch"
+  ],
+  "editable": false,
+  "schemaVersion": 41,
+  "version": 1,
+  "graphTooltip": 1,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "templating": {
+    "list": [
+      {
+        "name": "verb",
+        "label": "Verb",
+        "type": "query",
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "es-grants"
+        },
+        "query": "{\"find\": \"terms\", \"field\": \"verb\", \"size\": 1000}",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "allValue": "*"
+      },
+      {
+        "name": "resource",
+        "label": "Resource",
+        "type": "query",
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "es-grants"
+        },
+        "query": "{\"find\": \"terms\", \"field\": \"resource\", \"size\": 1000}",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "allValue": "*"
+      },
+      {
+        "name": "namespace",
+        "label": "Namespace",
+        "type": "query",
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "es-grants"
+        },
+        "query": "{\"find\": \"terms\", \"field\": \"namespace\", \"size\": 1000}",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "allValue": "*"
+      },
+      {
+        "name": "user",
+        "label": "User",
+        "type": "query",
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "es-grants"
+        },
+        "query": "{\"find\": \"terms\", \"field\": \"username\", \"size\": 1000}",
+        "refresh": 2,
+        "sort": 1,
+        "multi": false,
+        "includeAll": true,
+        "current": {},
+        "options": [],
+        "hide": 0,
+        "allValue": "*"
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "panels": [
+    {
+      "type": "row",
+      "id": 1,
+      "title": "Who can do $verb on $resource",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "id": 2,
+      "title": "Distinct users matching selection",
+      "description": "Users that held the selected verb on the selected resource at any point in the time range.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "verb:$verb AND resource:$resource AND namespace:$namespace AND username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "cardinality",
+              "field": "username"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "settings": {
+                "interval": "auto"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "max"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value"
+      }
+    },
+    {
+      "type": "table",
+      "id": 3,
+      "title": "Users with $verb on $resource",
+      "description": "One row per user, namespace, resource and verb. Namespace * means a cluster-wide grant through a ClusterRoleBinding. Last seen is the latest snapshot that contained the grant.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 18,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "verb:$verb AND resource:$resource AND namespace:$namespace AND username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "max",
+              "field": "@timestamp"
+            },
+            {
+              "id": "6",
+              "type": "min",
+              "field": "@timestamp"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "username",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "3",
+              "type": "terms",
+              "field": "namespace",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "4",
+              "type": "terms",
+              "field": "resource",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "5",
+              "type": "terms",
+              "field": "verb",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max @timestamp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "displayName",
+                "value": "Last seen"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Min @timestamp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "displayName",
+                "value": "First seen"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "namespace"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "*": {
+                        "text": "* (cluster-wide)",
+                        "color": "red",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "username",
+            "desc": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 4,
+      "title": "Users holding the selected access over time",
+      "description": "Pick a date in the time picker (for example 2025-12-01 00:00 to 23:59) to see who had the access on that day.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "verb:$verb AND resource:$resource AND namespace:$namespace AND username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "cardinality",
+              "field": "username"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "3",
+              "type": "terms",
+              "field": "resource",
+              "settings": {
+                "size": "20",
+                "order": "desc",
+                "orderBy": "_count",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "2",
+              "type": "date_histogram",
+              "field": "@timestamp",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "0"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 10,
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "max",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "id": 5,
+      "title": "Matching grants per user",
+      "description": "How many of the selected permissions each user holds in one snapshot. One grant is one user, namespace, resource and verb. Averaged over the snapshots in the time range.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "verb:$verb AND resource:$resource AND namespace:$namespace AND username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count",
+              "hide": true
+            },
+            {
+              "id": "3",
+              "type": "cardinality",
+              "field": "run_id",
+              "hide": true
+            },
+            {
+              "id": "4",
+              "type": "bucket_script",
+              "field": "select field",
+              "pipelineVariables": [
+                {
+                  "name": "grants",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "name": "runs",
+                  "pipelineAgg": "3"
+                }
+              ],
+              "settings": {
+                "script": "params.grants / params.runs"
+              }
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "username",
+              "settings": {
+                "size": "100",
+                "order": "desc",
+                "orderBy": "_count",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Unique Count": true
+            },
+            "renameByName": {
+              "Bucket Script": "Grants"
+            }
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false
+        },
+        "xTickLabelRotation": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "type": "piechart",
+      "id": 6,
+      "title": "Cluster-wide vs namespaced grants",
+      "description": "Selected permissions split by where they apply, per snapshot. Cluster-wide grants come from ClusterRoleBindings and apply in every namespace.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "verb:$verb AND resource:$resource AND namespace:$namespace AND username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count",
+              "hide": true
+            },
+            {
+              "id": "3",
+              "type": "cardinality",
+              "field": "run_id",
+              "hide": true
+            },
+            {
+              "id": "4",
+              "type": "bucket_script",
+              "field": "select field",
+              "pipelineVariables": [
+                {
+                  "name": "grants",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "name": "runs",
+                  "pipelineAgg": "3"
+                }
+              ],
+              "settings": {
+                "script": "params.grants / params.runs"
+              }
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "scope",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Unique Count": true
+            },
+            "renameByName": {
+              "Bucket Script": "Grants"
+            }
+          }
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": true
+        }
+      }
+    },
+    {
+      "type": "row",
+      "id": 7,
+      "title": "All accesses of $user",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 8,
+      "title": "Access matrix for $user",
+      "description": "Every namespace, resource and verb the selected user held in the time range.",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-grants"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 16,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-grants"
+          },
+          "query": "username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "max",
+              "field": "@timestamp"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "username",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "3",
+              "type": "terms",
+              "field": "namespace",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "4",
+              "type": "terms",
+              "field": "resource",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "5",
+              "type": "terms",
+              "field": "verb",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max @timestamp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "displayName",
+                "value": "Last seen"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "type": "table",
+      "id": 9,
+      "title": "Escalation paths for $user",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-risks"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 27,
+        "w": 8,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-risks"
+          },
+          "query": "username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "max",
+              "field": "@timestamp"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "username",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "3",
+              "type": "terms",
+              "field": "path",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max @timestamp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "displayName",
+                "value": "Last seen"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "type": "table",
+      "id": 10,
+      "title": "Latest snapshot documents for $user",
+      "description": "Raw per-user documents as produced by the collector (bindings, groups, input record).",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-users"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-users"
+          },
+          "query": "username:$user",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "raw_data",
+              "settings": {
+                "size": "50"
+              }
+            }
+          ],
+          "bucketAggs": [],
+          "timeField": "@timestamp"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "includeByName": {
+              "@timestamp": true,
+              "username": true,
+              "full_name": true,
+              "groups": true,
+              "effective_groups": true,
+              "source_name": true,
+              "record_id": true,
+              "record_id_valid": true,
+              "has_access": true,
+              "grant_count": true,
+              "sensitive_permission_count": true,
+              "escalation_paths": true
+            },
+            "indexByName": {
+              "@timestamp": 0,
+              "username": 1,
+              "full_name": 2
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "type": "row",
+      "id": 11,
+      "title": "Inventory overview",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 51,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 12,
+      "title": "Monitored users (latest values in range)",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "es-users"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "es-users"
+          },
+          "query": "*",
+          "alias": "",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "max",
+              "field": "grant_count"
+            },
+            {
+              "id": "5",
+              "type": "max",
+              "field": "sensitive_permission_count"
+            },
+            {
+              "id": "6",
+              "type": "max",
+              "field": "@timestamp"
+            }
+          ],
+          "bucketAggs": [
+            {
+              "id": "2",
+              "type": "terms",
+              "field": "username",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "3",
+              "type": "terms",
+              "field": "source_name",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            },
+            {
+              "id": "4",
+              "type": "terms",
+              "field": "has_access",
+              "settings": {
+                "size": "500",
+                "order": "asc",
+                "orderBy": "_term",
+                "min_doc_count": "1"
+              }
+            }
+          ],
+          "timeField": "@timestamp"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max grant_count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Grants"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max sensitive_permission_count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sensitive permissions"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 50
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max @timestamp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "displayName",
+                "value": "Last seen"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ]
+}

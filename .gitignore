@@ -1,0 +1,13 @@
+secrets/*
+!secrets/.gitkeep
+*.k8s.yaml
+kubeconfig*
+.env
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+*.pdf
+.DS_Store

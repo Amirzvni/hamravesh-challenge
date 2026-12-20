@@ -1,0 +1,61 @@
+groups:
+  - name: k8s-access-collector
+    rules:
+      - alert: AccessCollectorDown
+        expr: up{job="k8s-access-collector"} == 0 or k8s_access_collector_up == 0
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: Access collector is failing ({{ $labels.last_error }})
+          description: RBAC data is stale. Access metrics show the last successful snapshot, not the current cluster state.
+
+      - alert: AccessDataStale
+        expr: time() - k8s_access_collector_last_success_timestamp_seconds > 900
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: No successful RBAC collection for more than 15 minutes
+
+      - alert: AccessCollectorUnauthorized
+        expr: k8s_access_collector_up{last_error=~"unauthorized|forbidden"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: Collector credentials were rejected by the API server (expired or revoked token)
+
+  - name: k8s-access-risk
+    rules:
+      - alert: ClusterWideSecretReadersIncreased
+        expr: delta(k8s_cluster_wide_sensitive_access_users_count{resource="secrets",verb="read"}[1h]) > 0
+        labels: {severity: high}
+        annotations:
+          summary: More users can read every Secret in the cluster than one hour ago
+
+      - alert: NewPrivilegeEscalationPath
+        expr: k8s_user_escalation_path == 1 unless k8s_user_escalation_path offset 1h == 1
+        for: 10m
+        labels: {severity: high}
+        annotations:
+          summary: "{{ $labels.username }} gained escalation path {{ $labels.path }}"
+
+      - alert: SensitiveNamespaceWriteAccess
+        expr: k8s_namespace_sensitive_access_users_count{namespace="kube-system",verb=~"create|update|patch|delete|exec"} > 0
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value }} monitored users can {{ $labels.verb }} {{ $labels.resource }} in kube-system"
+
+      - alert: AccessInventoryInvalid
+        expr: sum(k8s_access_input_issues) > 0
+        for: 30m
+        labels: {severity: info}
+        annotations:
+          summary: The user inventory file has validation issues
+
+      - alert: BindingToMissingServiceAccount
+        expr: k8s_rbac_orphaned_subject_binding{origin="custom"} == 1
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.binding }} grants {{ $labels.role }} to missing ServiceAccount {{ $labels.subject_namespace }}/{{ $labels.subject }}"
+          description: Creating a ServiceAccount with this name would inherit the role. Delete the binding or create the account deliberately.

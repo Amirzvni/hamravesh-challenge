@@ -1,0 +1,32 @@
+# Kubernetes Access Explorer (Elasticsearch)
+  [ok] Distinct users matching selection: rows=1001
+  [ok] Users with $verb on $resource: rows=438
+  [ok] Users holding the selected access over time: rows=20020
+  [ok] Matching grants per user: rows=8
+  [ok] Cluster-wide vs namespaced grants: rows=2
+  [ok] Access matrix for $user: rows=438
+  [ok] Escalation paths for $user: rows=32
+  [ok] Latest snapshot documents for $user: rows=50
+  [ok] Monitored users (latest values in range): rows=8
+# Kubernetes Access Risk (Prometheus)
+  [ok] Collector: rows=1
+  [ok] Data age: rows=1
+  [ok] Monitored users: rows=1
+  [ok] Users without access: rows=1
+  [ok] Input validation issues: rows=1
+  [ok] Dangling bindings: rows=1
+  [ok] Users able to read ALL secrets: rows=1
+  [ok] Users with any escalation path: rows=1
+  [ok] Users with write access in kube-system: rows=1
+  [ok] Users able to exec into pods: rows=1
+  [ok] Users per escalation path: rows=6
+  [ok] Who holds which escalation path: rows=29
+  [ok] Sensitive permissions per user: rows=8
+  [ok] Bindings to missing ServiceAccounts: rows=9
+  [ok] Bindings to users and groups outside the inventory: rows=4
+  [ok] Users with sensitive access per namespace: rows=125
+  [ok] Users per namespace / verb (selected resources): rows=30
+  [ok] Cluster-wide sensitive access: rows=32
+  [ok] Cluster-wide sensitive access over time: rows=11519
+
+0 failing panel(s)

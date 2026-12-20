@@ -1,0 +1,109 @@
+sensitive_namespaces:
+  - kube-system
+  - kube-public
+  - kube-node-lease
+  - default
+  - local-path-storage
+
+namespace_sensitive_resources:
+  - secrets
+  - pods
+  - pods/log
+  - configmaps
+  - serviceaccounts
+  - roles
+  - rolebindings
+  - deployments
+  - daemonsets
+  - statefulsets
+  - jobs
+  - cronjobs
+
+cluster_sensitive_resources:
+  - secrets
+  - pods
+  - nodes
+  - namespaces
+  - configmaps
+  - serviceaccounts
+  - persistentvolumes
+  - clusterroles
+  - clusterrolebindings
+  - roles
+  - rolebindings
+  - mutatingwebhookconfigurations
+  - validatingwebhookconfigurations
+  - certificatesigningrequests
+  - users
+  - groups
+
+count_resource_name_restricted_grants: true
+
+exec_authorized_by_get: false
+
+escalation_paths:
+  cluster_secrets_read:
+    description: Read every Secret in the cluster, including service account tokens
+    scope: cluster
+    resources: [secrets]
+    verbs: [read]
+  cluster_secrets_write:
+    description: Create or modify any Secret in the cluster
+    scope: cluster
+    resources: [secrets]
+    verbs: [create, update, patch]
+  sensitive_namespace_secrets_read:
+    description: Read Secrets inside a sensitive namespace
+    scope: sensitive_namespace
+    resources: [secrets]
+    verbs: [read]
+  workload_create:
+    description: Create pods or controllers, which allows mounting any Secret or service account of that namespace
+    scope: any
+    resources: [pods, deployments, daemonsets, statefulsets, jobs, cronjobs, replicasets, replicationcontrollers]
+    verbs: [create]
+  pod_exec:
+    description: Execute commands inside running containers
+    scope: any
+    resources: [pods]
+    verbs: [exec, attach]
+  node_modify:
+    description: Patch or update nodes, which allows tampering with scheduling, taints and labels
+    scope: cluster
+    resources: [nodes]
+    verbs: [update, patch, delete]
+  node_proxy:
+    description: Proxy to the kubelet API, which allows bypassing audit and executing in pods
+    scope: cluster
+    resources: [nodes]
+    verbs: [proxy]
+  rbac_escalation:
+    description: Grant permissions the user does not hold through escalate, bind or binding writes
+    scope: any
+    resources: [roles, clusterroles, rolebindings, clusterrolebindings]
+    verbs: [escalate, bind, create, update, patch]
+  impersonation:
+    description: Act as another user, group or service account
+    scope: cluster
+    resources: [users, groups, serviceaccounts, uids, userextras]
+    verbs: [impersonate]
+  service_account_token_mint:
+    description: Mint tokens for service accounts
+    scope: any
+    resources: [serviceaccounts/token]
+    verbs: [create]
+  admission_webhook_control:
+    description: Register admission webhooks, which allows intercepting or mutating every API request
+    scope: cluster
+    resources: [mutatingwebhookconfigurations, validatingwebhookconfigurations]
+    verbs: [create, update, patch, delete]
+  csr_approve:
+    description: Approve certificate signing requests, which allows issuing client certificates for any identity
+    scope: cluster
+    resources: [certificatesigningrequests/approval, signers]
+    verbs: [update, patch, approve]
+  full_wildcard:
+    description: A rule granting every verb on every resource
+    scope: any
+    resources: ["*"]
+    verbs: ["*"]

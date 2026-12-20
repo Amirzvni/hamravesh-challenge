@@ -1,0 +1,103 @@
+{
+  "manifest": "remediation.yaml",
+  "deleted": [
+    "ClusterRoleBinding/amirhossein-rezvani",
+    "ClusterRoleBinding/access-collector-binding",
+    "ClusterRole/access-collector-role"
+  ],
+  "before": {
+    "escalation_paths": {
+      "cluster_secrets_read": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "leila.mohammadi",
+        "mohammad.jafari",
+        "reza.karimi",
+        "sara.mohammadi"
+      ],
+      "cluster_secrets_write": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "mohammad.jafari",
+        "reza.karimi"
+      ],
+      "node_modify": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "mohammad.jafari",
+        "reza.karimi"
+      ],
+      "node_proxy": [
+        "leila.mohammadi",
+        "mohammad.jafari",
+        "sara.mohammadi"
+      ],
+      "sensitive_namespace_secrets_read": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "leila.mohammadi",
+        "mohammad.jafari",
+        "reza.karimi",
+        "sara.mohammadi"
+      ],
+      "workload_create": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "jafar.mohammadi",
+        "mohammad.jafari",
+        "neda.ahmadi",
+        "reza.karimi"
+      ]
+    },
+    "sensitive_permissions": {
+      "ali.ahmadi": 95,
+      "amir.karimi": 95,
+      "jafar.mohammadi": 1,
+      "leila.mohammadi": 81,
+      "mohammad.jafari": 157,
+      "neda.ahmadi": 1,
+      "reza.karimi": 95,
+      "sara.mohammadi": 81
+    },
+    "cluster_wide_secret_readers": [
+      "ali.ahmadi",
+      "amir.karimi",
+      "leila.mohammadi",
+      "mohammad.jafari",
+      "reza.karimi",
+      "sara.mohammadi"
+    ],
+    "orphaned_subjects": [
+      "access-collector-binding -> kube-system/access-collector-sa"
+    ],
+    "orphaned_bootstrap_subjects": 8
+  },
+  "after": {
+    "escalation_paths": {
+      "node_modify": [
+        "ali.ahmadi",
+        "amir.karimi",
+        "mohammad.jafari",
+        "reza.karimi"
+      ],
+      "workload_create": [
+        "jafar.mohammadi",
+        "neda.ahmadi",
+        "reza.karimi"
+      ]
+    },
+    "sensitive_permissions": {
+      "ali.ahmadi": 26,
+      "amir.karimi": 26,
+      "jafar.mohammadi": 1,
+      "leila.mohammadi": 65,
+      "mohammad.jafari": 73,
+      "neda.ahmadi": 1,
+      "reza.karimi": 26,
+      "sara.mohammadi": 65
+    },
+    "cluster_wide_secret_readers": [],
+    "orphaned_subjects": [],
+    "orphaned_bootstrap_subjects": 8
+  }
+}

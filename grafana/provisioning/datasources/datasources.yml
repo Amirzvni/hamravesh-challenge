@@ -1,0 +1,57 @@
+apiVersion: 1
+
+prune: true
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 30s
+
+  - name: ES Access Grants
+    uid: es-grants
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch:9200
+    basicAuth: true
+    basicAuthUser: grafana_reader
+    editable: false
+    jsonData:
+      index: "k8s-access-grants-*"
+      timeField: "@timestamp"
+      maxConcurrentShardRequests: 5
+    secureJsonData:
+      basicAuthPassword: $__file{/run/secrets/grafana_es_password}
+
+  - name: ES Access Users
+    uid: es-users
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch:9200
+    basicAuth: true
+    basicAuthUser: grafana_reader
+    editable: false
+    jsonData:
+      index: "k8s-access-users-*"
+      timeField: "@timestamp"
+    secureJsonData:
+      basicAuthPassword: $__file{/run/secrets/grafana_es_password}
+
+  - name: ES Access Risks
+    uid: es-risks
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch:9200
+    basicAuth: true
+    basicAuthUser: grafana_reader
+    editable: false
+    jsonData:
+      index: "k8s-access-risks-*"
+      timeField: "@timestamp"
+    secureJsonData:
+      basicAuthPassword: $__file{/run/secrets/grafana_es_password}
